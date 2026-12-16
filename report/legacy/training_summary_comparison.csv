@@ -1,0 +1,4 @@
+format,steps,final_train_loss,final_train_ppl,valid_loss,valid_ppl,test_loss,test_ppl,non_finite_grads,non_finite_params,v_underflow_zeros,elapsed_sec
+Double,1,9.22036854e+00,1.01007862e+04,9.20905667e+00,9.98717123e+03,9.24921008e+00,1.03963501e+04,0,0,0,13.36
+FP16,1,9.22,10084.45,9.09,8830.24,9.13,9254.01,0,0,5584879,1077.91
+Posit16,1,9.23,10163.54,9.23,10243.26,9.25,10404.57,0,0,0,2625.59

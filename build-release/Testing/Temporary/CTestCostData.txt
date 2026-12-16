@@ -1,0 +1,3 @@
+posit16_quire_smoke 1 1.17468
+posit16_linear_tiling 2 0.171047
+---

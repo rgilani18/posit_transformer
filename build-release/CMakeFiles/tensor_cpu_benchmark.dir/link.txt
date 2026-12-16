@@ -1,0 +1,3 @@
+C:\msys64\ucrt64\bin\cmake.exe -E rm -f CMakeFiles\tensor_cpu_benchmark.dir/objects.a
+C:\msys64\ucrt64\bin\ar.exe qc CMakeFiles\tensor_cpu_benchmark.dir/objects.a @CMakeFiles\tensor_cpu_benchmark.dir\objects1.rsp
+C:\msys64\ucrt64\bin\c++.exe -O3 -DNDEBUG -Wl,--whole-archive CMakeFiles\tensor_cpu_benchmark.dir/objects.a -Wl,--no-whole-archive -o tensor_cpu_benchmark.exe -Wl,--out-implib,libtensor_cpu_benchmark.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\tensor_cpu_benchmark.dir\linkLibs.rsp

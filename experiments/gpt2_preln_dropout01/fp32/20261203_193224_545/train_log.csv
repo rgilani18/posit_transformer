@@ -1,0 +1,4 @@
+epoch,batch,global_step,train_loss,train_ppl,pre_clip_grad_norm,post_clip_grad_norm,param_update_l2,v_underflow_zeros,zero_step_updates,non_finite_grads,non_finite_params,batch_sec
+1,1,1,9.28546524e+00,1.07801875e+04,3.26936102e+00,1.00000000e+00,3.35309938e-01,0,0,0,0,32.011
+1,2,2,9.00769997e+00,8.16571823e+03,2.50593781e+00,1.00000000e+00,2.69441345e-01,0,0,0,0,41.019
+1,3,3,8.81845856e+00,6.75783977e+03,1.98202646e+00,1.00000000e+00,2.43139561e-01,0,0,0,0,41.639

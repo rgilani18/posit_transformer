@@ -1,0 +1,12 @@
+# CMake generated Testfile for 
+# Source directory: D:/trans_posit
+# Build directory: D:/trans_posit/build-release
+# 
+# This file includes the relevant testing commands required for 
+# testing this directory and lists subdirectories to be tested as well.
+add_test(tensor_operations "D:/trans_posit/build-release/tensor_test.exe")
+set_tests_properties(tensor_operations PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "D:/trans_posit/build-release/tensor_test.exe" _BACKTRACE_TRIPLES "D:/trans_posit/CMakeLists.txt;69;add_test;D:/trans_posit/CMakeLists.txt;0;")
+add_test(posit16_linear_tiling "D:/trans_posit/build-release/posit16_linear_tiling_test.exe")
+set_tests_properties(posit16_linear_tiling PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "D:/trans_posit/build-release/posit16_linear_tiling_test.exe" _BACKTRACE_TRIPLES "D:/trans_posit/CMakeLists.txt;83;add_test;D:/trans_posit/CMakeLists.txt;0;")
+add_test(posit16_quire_smoke "D:/trans_posit/build-release/posit16_quire_smoke_test.exe")
+set_tests_properties(posit16_quire_smoke PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "D:/trans_posit/build-release/posit16_quire_smoke_test.exe" _BACKTRACE_TRIPLES "D:/trans_posit/CMakeLists.txt;97;add_test;D:/trans_posit/CMakeLists.txt;0;")
