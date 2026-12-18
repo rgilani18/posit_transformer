@@ -1,5 +1,6 @@
 #pragma once
 
+#include "fast_math.h"
 #include "numeric_types.h"
 #include "tensor.h"
 
@@ -77,9 +78,6 @@ CrossEntropyResult<T> cross_entropy_loss(
     std::vector<T> token_losses(seq_len, T(0));
     const T inv_seq_len = T(1) / T(seq_len);
 
-    using std::exp;
-    using std::log;
-
     for (std::size_t t = 0; t < seq_len; ++t) {
         const std::size_t target_id = targets[t];
         if (target_id >= vocab_size) {
@@ -98,7 +96,7 @@ CrossEntropyResult<T> cross_entropy_loss(
 
         // 2. Compute shifted exponentials strictly in T
         for (std::size_t v = 0; v < vocab_size; ++v) {
-            result.probs[row_off + v] = exp(logits[row_off + v] - max_logit);
+            result.probs[row_off + v] = fast_math::exp(logits[row_off + v] - max_logit);
         }
 
         // 3. Pairwise summation of exponentials strictly in T
@@ -113,7 +111,7 @@ CrossEntropyResult<T> cross_entropy_loss(
 
         // 4. Log-sum-exp NLL strictly in T
         const T shifted_target = logits[row_off + target_id] - max_logit;
-        token_losses[t] = log(sum_exp) - shifted_target;
+        token_losses[t] = fast_math::log(sum_exp) - shifted_target;
 
         // 5. Normalize probabilities and optionally compute dL/dlogits strictly in T
         const T inv_sum = T(1) / sum_exp;

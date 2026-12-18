@@ -1,5 +1,6 @@
 #pragma once
 
+#include "fast_math.h"
 #include "linear.h"
 #include "model_config.h"
 #include "numeric_types.h"
@@ -29,8 +30,7 @@ inline T gelu_scalar(const T& x) {
     const T x3 = x * x * x;
     const T inner = sqrt_2_over_pi * (x + coeff * x3);
 
-    using std::tanh;
-    const T tanh_val = tanh(inner);
+    const T tanh_val = fast_math::tanh(inner);
 
     return half * x * (one + tanh_val);
 }
@@ -56,8 +56,7 @@ inline T gelu_backward_scalar(const T& x) {
     const T x3 = x2 * x;
     const T inner = sqrt_2_over_pi * (x + coeff * x3);
 
-    using std::tanh;
-    const T t = tanh(inner);
+    const T t = fast_math::tanh(inner);
     const T sech2 = one - t * t;
     if (sech2 == T(0.0)) {
         return half * (one + t);

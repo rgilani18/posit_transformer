@@ -95,4 +95,5 @@ set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/tensor_cpu_benchmark.dir/DependInfo.cmake"
   "CMakeFiles/posit16_linear_tiling_test.dir/DependInfo.cmake"
   "CMakeFiles/posit16_quire_smoke_test.dir/DependInfo.cmake"
+  "CMakeFiles/optimization_equivalence_test.dir/DependInfo.cmake"
   )

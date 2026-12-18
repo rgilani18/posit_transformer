@@ -1,6 +1,7 @@
 #pragma once
 
 #include "experiment_config.h"
+#include "fast_math.h"
 #include "gpt_model.h"
 #include "numeric_types.h"
 
@@ -144,7 +145,6 @@ public:
         // 1. Inspect gradients and compute max |g| strictly in T
         T max_abs_g = T(0);
         using std::abs;
-        using std::sqrt;
 
         model.for_each_param_group(
             grads,
@@ -181,7 +181,7 @@ public:
             for (const T& gs : group_sq_sums) {
                 total_scaled_sq += gs;
             }
-            pre_norm = max_abs_g * sqrt(total_scaled_sq);
+            pre_norm = max_abs_g * fast_math::sqrt(total_scaled_sq);
         }
 
         stats.pre_clip_grad_norm =
@@ -243,7 +243,7 @@ public:
 
                     const T m_hat = m_new / one_minus_b1_pow;
                     const T v_hat = v_new / one_minus_b2_pow;
-                    const T step_val = lr_ * (m_hat / (sqrt(v_hat) + eps_));
+                    const T step_val = lr_ * (m_hat / (fast_math::sqrt(v_hat) + eps_));
 
                     if (!(grad_val == T(0)) && step_val == T(0)) {
                         ++stats.zero_step_updates;

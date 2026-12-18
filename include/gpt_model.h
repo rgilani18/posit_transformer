@@ -9,6 +9,8 @@
 #include "tensor.h"
 #include "transformer_block.h"
 
+#include <algorithm>
+#include <array>
 #include <cstddef>
 #include <optional>
 #include <random>
@@ -211,21 +213,54 @@ public:
             cache.logits = Tensor<T>({seq_len, vocab_size_}, T(0));
             T* logits_ptr = cache.logits.data().data();
 
+            if constexpr (UseQuire) {
 #if defined(_OPENMP)
-            #pragma omp parallel for schedule(static)
+                #pragma omp parallel for schedule(static)
 #endif
-            for (std::size_t output_idx = 0;
-                 output_idx < seq_len * vocab_size_;
-                 ++output_idx) {
-                const std::size_t t = output_idx / vocab_size_;
-                const std::size_t v = output_idx % vocab_size_;
-                const std::size_t h_off = t * d_model_;
-                const std::size_t w_off = v * d_model_;
-                logits_ptr[output_idx] = sum_of_products<T, UseQuire>(
-                    hidden_ptr + h_off, 1,
-                    tok_ptr + w_off, 1,
-                    d_model_
-                );
+                for (std::size_t output_idx = 0;
+                     output_idx < seq_len * vocab_size_;
+                     ++output_idx) {
+                    const std::size_t t = output_idx / vocab_size_;
+                    const std::size_t v = output_idx % vocab_size_;
+                    const std::size_t h_off = t * d_model_;
+                    const std::size_t w_off = v * d_model_;
+                    logits_ptr[output_idx] = sum_of_products<T, true>(
+                        hidden_ptr + h_off, 1,
+                        tok_ptr + w_off, 1,
+                        d_model_
+                    );
+                }
+            } else {
+                constexpr std::size_t vocab_tile_size = 8;
+                const std::size_t vocab_tiles =
+                    (vocab_size_ + vocab_tile_size - 1) / vocab_tile_size;
+#if defined(_OPENMP)
+                #pragma omp parallel for collapse(2) schedule(static)
+#endif
+                for (std::size_t t = 0; t < seq_len; ++t) {
+                    for (std::size_t tile = 0; tile < vocab_tiles; ++tile) {
+                        const std::size_t first_v = tile * vocab_tile_size;
+                        const std::size_t active_v =
+                            std::min(vocab_tile_size, vocab_size_ - first_v);
+                        std::array<T, vocab_tile_size> sums;
+                        sums.fill(T(0));
+
+                        const std::size_t h_off = t * d_model_;
+                        for (std::size_t d = 0; d < d_model_; ++d) {
+                            const T h_val = hidden_ptr[h_off + d];
+                            for (std::size_t lane = 0; lane < active_v; ++lane) {
+                                sums[lane] =
+                                    sums[lane] +
+                                    h_val * tok_ptr[(first_v + lane) * d_model_ + d];
+                            }
+                        }
+
+                        const std::size_t out_off = t * vocab_size_ + first_v;
+                        for (std::size_t lane = 0; lane < active_v; ++lane) {
+                            logits_ptr[out_off + lane] = sums[lane];
+                        }
+                    }
+                }
             }
         } else {
             cache.logits = lm_head_->forward(hidden);
@@ -288,46 +323,90 @@ public:
 
             // d_hidden[t, d] = sum_v d_logits[t, v] * W_tok[v, d]
             // d_tok[v, d]   += sum_t d_logits[t, v] * hidden[t, d]
+            if constexpr (UseQuire) {
 #if defined(_OPENMP)
-            #pragma omp parallel for collapse(2) schedule(static)
+                #pragma omp parallel for collapse(2) schedule(static)
 #endif
-            for (std::size_t t = 0; t < seq_len; ++t) {
-                const std::size_t h_off = t * d_model_;
-                for (std::size_t d = 0; d < d_model_; ++d) {
-                    T& d_hidden_value = d_hidden_ptr[h_off + d];
-                    if constexpr (UseQuire) {
-                        d_hidden_value += sum_of_products<T, true>(
+                for (std::size_t t = 0; t < seq_len; ++t) {
+                    for (std::size_t d = 0; d < d_model_; ++d) {
+                        d_hidden_ptr[t * d_model_ + d] += sum_of_products<T, true>(
                             d_logits_ptr + t * vocab_size_, 1,
                             tok_ptr + d, d_model_,
                             vocab_size_
                         );
-                    } else {
-                        for (std::size_t v = 0; v < vocab_size_; ++v) {
-                            d_hidden_value +=
-                                d_logits_ptr[t * vocab_size_ + v] *
-                                tok_ptr[v * d_model_ + d];
-                        }
                     }
                 }
-            }
 
 #if defined(_OPENMP)
-            #pragma omp parallel for collapse(2) schedule(static)
+                #pragma omp parallel for collapse(2) schedule(static)
 #endif
-            for (std::size_t v = 0; v < vocab_size_; ++v) {
-                for (std::size_t d = 0; d < d_model_; ++d) {
-                    T& d_tok_value = d_tok_ptr[v * d_model_ + d];
-                    if constexpr (UseQuire) {
-                        d_tok_value += sum_of_products<T, true>(
+                for (std::size_t v = 0; v < vocab_size_; ++v) {
+                    for (std::size_t d = 0; d < d_model_; ++d) {
+                        d_tok_ptr[v * d_model_ + d] += sum_of_products<T, true>(
                             d_logits_ptr + v, vocab_size_,
                             hidden_ptr + d, d_model_,
                             seq_len
                         );
-                    } else {
+                    }
+                }
+            } else {
+                constexpr std::size_t d_tile_size = 8;
+                const std::size_t d_tiles =
+                    (d_model_ + d_tile_size - 1) / d_tile_size;
+
+#if defined(_OPENMP)
+                #pragma omp parallel for collapse(2) schedule(static)
+#endif
+                for (std::size_t t = 0; t < seq_len; ++t) {
+                    for (std::size_t tile = 0; tile < d_tiles; ++tile) {
+                        const std::size_t first_d = tile * d_tile_size;
+                        const std::size_t active_d =
+                            std::min(d_tile_size, d_model_ - first_d);
+                        std::array<T, d_tile_size> sums;
+                        const std::size_t h_off = t * d_model_ + first_d;
+                        for (std::size_t lane = 0; lane < active_d; ++lane) {
+                            sums[lane] = d_hidden_ptr[h_off + lane];
+                        }
+
+                        const std::size_t dl_off = t * vocab_size_;
+                        for (std::size_t v = 0; v < vocab_size_; ++v) {
+                            const T dl = d_logits_ptr[dl_off + v];
+                            const std::size_t tok_row = v * d_model_ + first_d;
+                            for (std::size_t lane = 0; lane < active_d; ++lane) {
+                                sums[lane] += dl * tok_ptr[tok_row + lane];
+                            }
+                        }
+
+                        for (std::size_t lane = 0; lane < active_d; ++lane) {
+                            d_hidden_ptr[h_off + lane] = sums[lane];
+                        }
+                    }
+                }
+
+#if defined(_OPENMP)
+                #pragma omp parallel for collapse(2) schedule(static)
+#endif
+                for (std::size_t v = 0; v < vocab_size_; ++v) {
+                    for (std::size_t tile = 0; tile < d_tiles; ++tile) {
+                        const std::size_t first_d = tile * d_tile_size;
+                        const std::size_t active_d =
+                            std::min(d_tile_size, d_model_ - first_d);
+                        std::array<T, d_tile_size> sums;
+                        const std::size_t tok_row = v * d_model_ + first_d;
+                        for (std::size_t lane = 0; lane < active_d; ++lane) {
+                            sums[lane] = d_tok_ptr[tok_row + lane];
+                        }
+
                         for (std::size_t t = 0; t < seq_len; ++t) {
-                            d_tok_value +=
-                                d_logits_ptr[t * vocab_size_ + v] *
-                                hidden_ptr[t * d_model_ + d];
+                            const T dl = d_logits_ptr[t * vocab_size_ + v];
+                            const std::size_t h_row = t * d_model_ + first_d;
+                            for (std::size_t lane = 0; lane < active_d; ++lane) {
+                                sums[lane] += dl * hidden_ptr[h_row + lane];
+                            }
+                        }
+
+                        for (std::size_t lane = 0; lane < active_d; ++lane) {
+                            d_tok_ptr[tok_row + lane] = sums[lane];
                         }
                     }
                 }

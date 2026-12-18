@@ -1,6 +1,7 @@
 #pragma once
 
 #include "dot_product.h"
+#include "fast_math.h"
 #include "tensor.h"
 
 #include <algorithm>
@@ -134,9 +135,8 @@ public:
 
             variance /= feature_count;
 
-            // Square root using the math overload for T.
-            using std::sqrt;
-            const T denominator = sqrt(variance + epsilon_);
+            // Square root using fast_math (LUT for Posit16, std::sqrt otherwise).
+            const T denominator = fast_math::sqrt(variance + epsilon_);
             const T inv_std = T(1) / denominator;
             cache.inv_std[row] = inv_std;
 

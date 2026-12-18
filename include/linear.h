@@ -204,33 +204,96 @@ public:
         }
 
         // d_weights[k, j] += sum_i input[i, k] * d_output[i, j]
+        if constexpr (UseQuire) {
 #if defined(_OPENMP)
-        #pragma omp parallel for collapse(2) schedule(static)
+            #pragma omp parallel for collapse(2) schedule(static)
 #endif
-        for (std::size_t k = 0; k < in_features_; ++k) {
-            for (std::size_t j = 0; j < out_features_; ++j) {
-                d_weights[k * out_features_ + j] +=
-                    sum_of_products<T, UseQuire>(
-                        input.data().data() + k, in_features_,
-                        d_output.data().data() + j, out_features_,
-                        seq_len
-                    );
+            for (std::size_t k = 0; k < in_features_; ++k) {
+                for (std::size_t j = 0; j < out_features_; ++j) {
+                    d_weights[k * out_features_ + j] +=
+                        sum_of_products<T, true>(
+                            input.data().data() + k, in_features_,
+                            d_output.data().data() + j, out_features_,
+                            seq_len
+                        );
+                }
+            }
+        } else {
+            constexpr std::size_t out_tile_size = 8;
+            const std::size_t out_tiles =
+                (out_features_ + out_tile_size - 1) / out_tile_size;
+#if defined(_OPENMP)
+            #pragma omp parallel for collapse(2) schedule(static)
+#endif
+            for (std::size_t k = 0; k < in_features_; ++k) {
+                for (std::size_t tile = 0; tile < out_tiles; ++tile) {
+                    const std::size_t first_j = tile * out_tile_size;
+                    const std::size_t active_j =
+                        std::min(out_tile_size, out_features_ - first_j);
+                    std::array<T, out_tile_size> sums;
+                    sums.fill(T(0));
+
+                    for (std::size_t i = 0; i < seq_len; ++i) {
+                        const T in_val = input[i * in_features_ + k];
+                        const std::size_t d_out_row = i * out_features_ + first_j;
+                        for (std::size_t lane = 0; lane < active_j; ++lane) {
+                            sums[lane] += in_val * d_output[d_out_row + lane];
+                        }
+                    }
+
+                    const std::size_t w_row = k * out_features_ + first_j;
+                    for (std::size_t lane = 0; lane < active_j; ++lane) {
+                        d_weights[w_row + lane] += sums[lane];
+                    }
+                }
             }
         }
 
         // d_input[i, k] = sum_j d_output[i, j] * weights_[k, j]
         Tensor<T> d_input({seq_len, in_features_}, T(0));
+        if constexpr (UseQuire) {
 #if defined(_OPENMP)
-        #pragma omp parallel for collapse(2) schedule(static)
+            #pragma omp parallel for collapse(2) schedule(static)
 #endif
-        for (std::size_t i = 0; i < seq_len; ++i) {
-            for (std::size_t k = 0; k < in_features_; ++k) {
-                d_input[i * in_features_ + k] =
-                    sum_of_products<T, UseQuire>(
-                        d_output.data().data() + i * out_features_, 1,
-                        weights_.data().data() + k * out_features_, 1,
-                        out_features_
-                    );
+            for (std::size_t i = 0; i < seq_len; ++i) {
+                for (std::size_t k = 0; k < in_features_; ++k) {
+                    d_input[i * in_features_ + k] =
+                        sum_of_products<T, true>(
+                            d_output.data().data() + i * out_features_, 1,
+                            weights_.data().data() + k * out_features_, 1,
+                            out_features_
+                        );
+                }
+            }
+        } else {
+            constexpr std::size_t in_tile_size = 8;
+            const std::size_t in_tiles =
+                (in_features_ + in_tile_size - 1) / in_tile_size;
+#if defined(_OPENMP)
+            #pragma omp parallel for collapse(2) schedule(static)
+#endif
+            for (std::size_t i = 0; i < seq_len; ++i) {
+                for (std::size_t tile = 0; tile < in_tiles; ++tile) {
+                    const std::size_t first_k = tile * in_tile_size;
+                    const std::size_t active_k =
+                        std::min(in_tile_size, in_features_ - first_k);
+                    std::array<T, in_tile_size> sums;
+                    sums.fill(T(0));
+
+                    const std::size_t d_out_row = i * out_features_;
+                    for (std::size_t j = 0; j < out_features_; ++j) {
+                        const T dout = d_output[d_out_row + j];
+                        for (std::size_t lane = 0; lane < active_k; ++lane) {
+                            sums[lane] +=
+                                dout * weights_[(first_k + lane) * out_features_ + j];
+                        }
+                    }
+
+                    const std::size_t d_in_row = i * in_features_ + first_k;
+                    for (std::size_t lane = 0; lane < active_k; ++lane) {
+                        d_input[d_in_row + lane] = sums[lane];
+                    }
+                }
             }
         }
 

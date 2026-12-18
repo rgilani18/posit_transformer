@@ -1,0 +1,3 @@
+C:\msys64\ucrt64\bin\cmake.exe -E rm -f CMakeFiles\optimization_equivalence_test.dir/objects.a
+C:\msys64\ucrt64\bin\ar.exe qc CMakeFiles\optimization_equivalence_test.dir/objects.a @CMakeFiles\optimization_equivalence_test.dir\objects1.rsp
+C:\msys64\ucrt64\bin\c++.exe -O3 -DNDEBUG -Wl,--whole-archive CMakeFiles\optimization_equivalence_test.dir/objects.a -Wl,--no-whole-archive -o optimization_equivalence_test.exe -Wl,--out-implib,liboptimization_equivalence_test.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\optimization_equivalence_test.dir\linkLibs.rsp

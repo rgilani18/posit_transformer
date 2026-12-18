@@ -1,3 +1,5 @@
-posit16_quire_smoke 1 1.17468
-posit16_linear_tiling 2 0.171047
+posit16_quire_smoke 2 0.493209
+posit16_linear_tiling 3 0.140313
+tensor_operations 1 0.363898
+optimization_equivalence 1 1.60004
 ---

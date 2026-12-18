@@ -2483,3 +2483,100 @@ events:
         - "C:/msys64/ucrt64"
         - "C:/Program Files (x86)/trans_posit"
 ...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/msys64/ucrt64/share/cmake/Modules/CTest.cmake:171 (find_program)"
+      - "CMakeLists.txt:9 (include)"
+    mode: "program"
+    variable: "GITCOMMAND"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "git"
+    candidate_directories:
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/Users/Home/.gemini/antigravity/bin/"
+      - "C:/Users/Home/Downloads/WINDOWS.X64_193000_db_home/bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/jdk-21_windows-x64_bin/jdk-21.0.10/bin/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files (x86)/Graphviz/bin/"
+      - "C:/Program Files/MySQL/MySQL Server 8.0/bin/"
+      - "C:/Program Files/WSL/"
+      - "C:/Users/Home/AppData/Local/Programs/Python/Launcher/"
+      - "C:/Program Files/MySQL/MySQL Shell 8.0/bin/"
+      - "C:/Users/Home/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/Home/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/Home/AppData/Local/Programs/mongosh/"
+      - "C:/Users/Home/AppData/Local/Programs/cursor/resources/app/bin/"
+      - "C:/Users/Home/AppData/Roaming/npm/"
+      - "C:/Users/Home/AppData/Local/Python/bin/"
+      - "D:/Kingsoft/WPS Office/12.1.0.27458/clitool/"
+      - "C:/Users/Home/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim/"
+      - "C:/Users/Home/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "C:/Program Files/bin/"
+      - "C:/Program Files/sbin/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/bin/"
+      - "C:/Program Files (x86)/sbin/"
+      - "C:/Program Files (x86)/"
+      - "C:/msys64/ucrt64/bin/"
+      - "C:/msys64/ucrt64/sbin/"
+      - "C:/msys64/ucrt64/"
+      - "C:/Program Files (x86)/trans_posit/bin/"
+      - "C:/Program Files (x86)/trans_posit/sbin/"
+      - "C:/Program Files (x86)/trans_posit/"
+    searched_directories:
+      - "C:/msys64/ucrt64/bin/git.com"
+    found: "C:/msys64/ucrt64/bin/git.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\msys64\\ucrt64\\bin"
+        - "C:/Users/Home/.gemini/antigravity/bin"
+        - "C:\\Users\\Home\\Downloads\\WINDOWS.X64_193000_db_home\\bin"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\jdk-21_windows-x64_bin\\jdk-21.0.10\\bin"
+        - "C:\\Program Files\\jdk-21_windows-x64_bin\\jdk-21.0.10\\bin"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files (x86)\\Graphviz\\bin"
+        - "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin"
+        - "C:\\Program Files\\WSL\\"
+        - "C:\\Users\\Home\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Program Files\\MySQL\\MySQL Shell 8.0\\bin\\"
+        - "C:\\Users\\Home\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\Home\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\Home\\AppData\\Local\\Programs\\mongosh\\"
+        - "C:\\Users\\Home\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin"
+        - "C:\\Users\\Home\\AppData\\Roaming\\npm"
+        - "C:\\Users\\Home\\AppData\\Local\\Python\\bin"
+        - "D:\\Kingsoft\\WPS Office\\12.1.0.27458\\clitool"
+        - "C:\\Users\\Home\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "C:\\Users\\Home\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/trans_posit"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/msys64/ucrt64"
+        - "C:/Program Files (x86)/trans_posit"
+...

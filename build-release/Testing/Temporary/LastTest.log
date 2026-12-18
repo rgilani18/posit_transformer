@@ -1,19 +1,80 @@
-Start testing: Dec 06 05:33 Pakistan Standard Time
+Start testing: Dec 17 23:39 Pakistan Standard Time
 ----------------------------------------------------------
-1/2 Testing: posit16_linear_tiling
-1/2 Test: posit16_linear_tiling
+1/4 Testing: tensor_operations
+1/4 Test: tensor_operations
+Command: "D:/trans_posit/build-release/tensor_test.exe"
+Directory: D:/trans_posit/build-release
+"tensor_operations" start time: Dec 17 23:39 Pakistan Standard Time
+Output:
+----------------------------------------------------------
+===== Tensor Operation Tests =====
+
+Matrix multiplication result:
+58 64 
+139 154 
+
+Matrix multiplication: PASSED
+Addition: PASSED
+Subtraction: PASSED
+Scalar multiplication: PASSED
+Large element-wise operations: PASSED
+Large matrix multiplication: PASSED
+
+All tensor tests completed.
+<end of output>
+Test time =   0.36 sec
+----------------------------------------------------------
+Test Passed.
+"tensor_operations" end time: Dec 17 23:39 Pakistan Standard Time
+"tensor_operations" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/4 Testing: posit16_linear_tiling
+2/4 Test: posit16_linear_tiling
 Command: "D:/trans_posit/build-release/posit16_linear_tiling_test.exe"
 Directory: D:/trans_posit/build-release
-"posit16_linear_tiling" start time: Dec 06 05:33 Pakistan Standard Time
+"posit16_linear_tiling" start time: Dec 17 23:39 Pakistan Standard Time
 Output:
 ----------------------------------------------------------
 Posit16 tiled linear outputs match sequential accumulation.
 <end of output>
-Test time =   0.34 sec
+Test time =   0.42 sec
 ----------------------------------------------------------
 Test Passed.
-"posit16_linear_tiling" end time: Dec 06 05:33 Pakistan Standard Time
+"posit16_linear_tiling" end time: Dec 17 23:39 Pakistan Standard Time
 "posit16_linear_tiling" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 06 05:33 Pakistan Standard Time
+3/4 Testing: posit16_quire_smoke
+3/4 Test: posit16_quire_smoke
+Command: "D:/trans_posit/build-release/posit16_quire_smoke_test.exe"
+Directory: D:/trans_posit/build-release
+"posit16_quire_smoke" start time: Dec 17 23:39 Pakistan Standard Time
+Output:
+----------------------------------------------------------
+Posit16 quire dot-product and model smoke tests passed.
+<end of output>
+Test time =   0.99 sec
+----------------------------------------------------------
+Test Passed.
+"posit16_quire_smoke" end time: Dec 17 23:39 Pakistan Standard Time
+"posit16_quire_smoke" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/4 Testing: optimization_equivalence
+4/4 Test: optimization_equivalence
+Command: "D:/trans_posit/build-release/optimization_equivalence_test.exe"
+Directory: D:/trans_posit/build-release
+"optimization_equivalence" start time: Dec 17 23:39 Pakistan Standard Time
+Output:
+----------------------------------------------------------
+All Posit16 LUT, Linear backward tiling, and Tied output equivalence checks PASSED.
+<end of output>
+Test time =   1.60 sec
+----------------------------------------------------------
+Test Passed.
+"optimization_equivalence" end time: Dec 17 23:39 Pakistan Standard Time
+"optimization_equivalence" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Dec 17 23:39 Pakistan Standard Time

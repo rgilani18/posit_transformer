@@ -445,27 +445,7 @@ CMakeFiles/trans_posit.dir/src/main.cpp.obj: D:\trans_posit\src\main.cpp \
  C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_numeric.h \
  C:/msys64/ucrt64/include/c++/16.2.0/pstl/glue_numeric_defs.h \
  D:/trans_posit/include/positional_embedding.h \
- D:/trans_posit/include/layer_norm.h D:/trans_posit/include/linear.h \
- D:/trans_posit/include/profile_timing.h \
- C:/msys64/ucrt64/include/c++/16.2.0/atomic \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/atomic_base.h \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/atomic_lockfree_defines.h \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/atomic_wait.h \
- C:/msys64/ucrt64/include/c++/16.2.0/chrono \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/chrono.h \
- C:/msys64/ucrt64/include/c++/16.2.0/ratio \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/parse_numbers.h \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/chrono_io.h \
- C:/msys64/ucrt64/include/c++/16.2.0/format \
- C:/msys64/ucrt64/include/c++/16.2.0/charconv \
- C:/msys64/ucrt64/include/c++/16.2.0/optional \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/enable_special_members.h \
- C:/msys64/ucrt64/include/c++/16.2.0/span \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/monostate.h \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/formatfwd.h \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/unicode.h \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/unicode-data.h \
- D:/trans_posit/config/model_config.h \
+ D:/trans_posit/include/layer_norm.h D:/trans_posit/include/fast_math.h \
  D:/trans_posit/include/numeric_types.h \
  D:/trans_posit/third_party/universal/include/sw/universal/number/bfloat16/bfloat16.hpp \
  D:/trans_posit/third_party/universal/include/sw/universal/number/bfloat16/core.hpp \
@@ -526,6 +506,26 @@ CMakeFiles/trans_posit.dir/src/main.cpp.obj: D:\trans_posit\src\main.cpp \
  D:/trans_posit/third_party/universal/include/sw/universal/number/cfloat/mathext.hpp \
  D:/trans_posit/third_party/universal/include/sw/universal/number/cfloat/mathext/horners.hpp \
  D:/trans_posit/third_party/universal/include/sw/universal/number/cfloat/fdp.hpp \
+ D:/trans_posit/include/linear.h D:/trans_posit/include/profile_timing.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/atomic \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/atomic_base.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/atomic_lockfree_defines.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/atomic_wait.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/chrono \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/chrono.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/ratio \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/parse_numbers.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/chrono_io.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/format \
+ C:/msys64/ucrt64/include/c++/16.2.0/charconv \
+ C:/msys64/ucrt64/include/c++/16.2.0/optional \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/enable_special_members.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/span \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/monostate.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/formatfwd.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/unicode.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/unicode-data.h \
+ D:/trans_posit/config/model_config.h \
  D:/trans_posit/include/transformer_block.h \
  D:/trans_posit/include/attention.h D:/trans_posit/include/dropout.h \
  D:/trans_posit/include/softmax.h D:/trans_posit/include/feed_forward.h \

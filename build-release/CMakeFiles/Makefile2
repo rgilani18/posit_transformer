@@ -67,6 +67,7 @@ all: CMakeFiles/tensor_test.dir/all
 all: CMakeFiles/tensor_cpu_benchmark.dir/all
 all: CMakeFiles/posit16_linear_tiling_test.dir/all
 all: CMakeFiles/posit16_quire_smoke_test.dir/all
+all: CMakeFiles/optimization_equivalence_test.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
@@ -75,6 +76,7 @@ codegen: CMakeFiles/tensor_test.dir/codegen
 codegen: CMakeFiles/tensor_cpu_benchmark.dir/codegen
 codegen: CMakeFiles/posit16_linear_tiling_test.dir/codegen
 codegen: CMakeFiles/posit16_quire_smoke_test.dir/codegen
+codegen: CMakeFiles/optimization_equivalence_test.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -115,6 +117,7 @@ clean: CMakeFiles/tensor_test.dir/clean
 clean: CMakeFiles/tensor_cpu_benchmark.dir/clean
 clean: CMakeFiles/posit16_linear_tiling_test.dir/clean
 clean: CMakeFiles/posit16_quire_smoke_test.dir/clean
+clean: CMakeFiles/optimization_equivalence_test.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -1020,7 +1023,7 @@ CMakeFiles/ContinuousSubmit.dir/clean:
 CMakeFiles/trans_posit.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\trans_posit.dir\build.make CMakeFiles/trans_posit.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\trans_posit.dir\build.make CMakeFiles/trans_posit.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=9,10,11 "Built target trans_posit"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=11,12,13 "Built target trans_posit"
 .PHONY : CMakeFiles/trans_posit.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1037,7 +1040,7 @@ trans_posit: CMakeFiles/trans_posit.dir/rule
 # codegen rule for target.
 CMakeFiles/trans_posit.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\trans_posit.dir\build.make CMakeFiles/trans_posit.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=9,10,11 "Finished codegen for target trans_posit"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=11,12,13 "Finished codegen for target trans_posit"
 .PHONY : CMakeFiles/trans_posit.dir/codegen
 
 # clean rule for target.
@@ -1052,7 +1055,7 @@ CMakeFiles/trans_posit.dir/clean:
 CMakeFiles/tensor_test.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\tensor_test.dir\build.make CMakeFiles/tensor_test.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\tensor_test.dir\build.make CMakeFiles/tensor_test.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=7,8 "Built target tensor_test"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=9,10 "Built target tensor_test"
 .PHONY : CMakeFiles/tensor_test.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1069,7 +1072,7 @@ tensor_test: CMakeFiles/tensor_test.dir/rule
 # codegen rule for target.
 CMakeFiles/tensor_test.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\tensor_test.dir\build.make CMakeFiles/tensor_test.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=7,8 "Finished codegen for target tensor_test"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=9,10 "Finished codegen for target tensor_test"
 .PHONY : CMakeFiles/tensor_test.dir/codegen
 
 # clean rule for target.
@@ -1084,7 +1087,7 @@ CMakeFiles/tensor_test.dir/clean:
 CMakeFiles/tensor_cpu_benchmark.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\tensor_cpu_benchmark.dir\build.make CMakeFiles/tensor_cpu_benchmark.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\tensor_cpu_benchmark.dir\build.make CMakeFiles/tensor_cpu_benchmark.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=5,6 "Built target tensor_cpu_benchmark"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=7,8 "Built target tensor_cpu_benchmark"
 .PHONY : CMakeFiles/tensor_cpu_benchmark.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1101,7 +1104,7 @@ tensor_cpu_benchmark: CMakeFiles/tensor_cpu_benchmark.dir/rule
 # codegen rule for target.
 CMakeFiles/tensor_cpu_benchmark.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\tensor_cpu_benchmark.dir\build.make CMakeFiles/tensor_cpu_benchmark.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=5,6 "Finished codegen for target tensor_cpu_benchmark"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=7,8 "Finished codegen for target tensor_cpu_benchmark"
 .PHONY : CMakeFiles/tensor_cpu_benchmark.dir/codegen
 
 # clean rule for target.
@@ -1116,7 +1119,7 @@ CMakeFiles/tensor_cpu_benchmark.dir/clean:
 CMakeFiles/posit16_linear_tiling_test.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\posit16_linear_tiling_test.dir\build.make CMakeFiles/posit16_linear_tiling_test.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\posit16_linear_tiling_test.dir\build.make CMakeFiles/posit16_linear_tiling_test.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=1,2 "Built target posit16_linear_tiling_test"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=3,4 "Built target posit16_linear_tiling_test"
 .PHONY : CMakeFiles/posit16_linear_tiling_test.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1133,7 +1136,7 @@ posit16_linear_tiling_test: CMakeFiles/posit16_linear_tiling_test.dir/rule
 # codegen rule for target.
 CMakeFiles/posit16_linear_tiling_test.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\posit16_linear_tiling_test.dir\build.make CMakeFiles/posit16_linear_tiling_test.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=1,2 "Finished codegen for target posit16_linear_tiling_test"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=3,4 "Finished codegen for target posit16_linear_tiling_test"
 .PHONY : CMakeFiles/posit16_linear_tiling_test.dir/codegen
 
 # clean rule for target.
@@ -1148,7 +1151,7 @@ CMakeFiles/posit16_linear_tiling_test.dir/clean:
 CMakeFiles/posit16_quire_smoke_test.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\posit16_quire_smoke_test.dir\build.make CMakeFiles/posit16_quire_smoke_test.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\posit16_quire_smoke_test.dir\build.make CMakeFiles/posit16_quire_smoke_test.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=3,4 "Built target posit16_quire_smoke_test"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=5,6 "Built target posit16_quire_smoke_test"
 .PHONY : CMakeFiles/posit16_quire_smoke_test.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1165,7 +1168,7 @@ posit16_quire_smoke_test: CMakeFiles/posit16_quire_smoke_test.dir/rule
 # codegen rule for target.
 CMakeFiles/posit16_quire_smoke_test.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\posit16_quire_smoke_test.dir\build.make CMakeFiles/posit16_quire_smoke_test.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=3,4 "Finished codegen for target posit16_quire_smoke_test"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=5,6 "Finished codegen for target posit16_quire_smoke_test"
 .PHONY : CMakeFiles/posit16_quire_smoke_test.dir/codegen
 
 # clean rule for target.
@@ -1174,7 +1177,43 @@ CMakeFiles/posit16_quire_smoke_test.dir/clean:
 .PHONY : CMakeFiles/posit16_quire_smoke_test.dir/clean
 
 #=============================================================================
+# Target rules for target CMakeFiles/optimization_equivalence_test.dir
+
+# All Build rule for target.
+CMakeFiles/optimization_equivalence_test.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\optimization_equivalence_test.dir\build.make CMakeFiles/optimization_equivalence_test.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\optimization_equivalence_test.dir\build.make CMakeFiles/optimization_equivalence_test.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=1,2 "Built target optimization_equivalence_test"
+.PHONY : CMakeFiles/optimization_equivalence_test.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/optimization_equivalence_test.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start D:\trans_posit\build-release\CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/optimization_equivalence_test.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start D:\trans_posit\build-release\CMakeFiles 0
+.PHONY : CMakeFiles/optimization_equivalence_test.dir/rule
+
+# Convenience name for target.
+optimization_equivalence_test: CMakeFiles/optimization_equivalence_test.dir/rule
+.PHONY : optimization_equivalence_test
+
+# codegen rule for target.
+CMakeFiles/optimization_equivalence_test.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\optimization_equivalence_test.dir\build.make CMakeFiles/optimization_equivalence_test.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=D:\trans_posit\build-release\CMakeFiles --progress-num=1,2 "Finished codegen for target optimization_equivalence_test"
+.PHONY : CMakeFiles/optimization_equivalence_test.dir/codegen
+
+# clean rule for target.
+CMakeFiles/optimization_equivalence_test.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\optimization_equivalence_test.dir\build.make CMakeFiles/optimization_equivalence_test.dir/clean
+.PHONY : CMakeFiles/optimization_equivalence_test.dir/clean
+
+#=============================================================================
 # Targets to build the dependencies of tests.
+
+# Build the dependencies of a test.
+test_prep/optimization_equivalence: CMakeFiles/optimization_equivalence_test.dir/all
+.PHONY : test_prep/optimization_equivalence
 
 # Build the dependencies of a test.
 test_prep/posit16_linear_tiling: CMakeFiles/posit16_linear_tiling_test.dir/all
@@ -1189,6 +1228,7 @@ test_prep/tensor_operations: CMakeFiles/tensor_test.dir/all
 .PHONY : test_prep/tensor_operations
 
 # Build the dependencies of all tests.
+test_prep/all: test_prep/optimization_equivalence
 test_prep/all: test_prep/posit16_linear_tiling
 test_prep/all: test_prep/posit16_quire_smoke
 test_prep/all: test_prep/tensor_operations

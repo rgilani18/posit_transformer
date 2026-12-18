@@ -1,6 +1,7 @@
 #pragma once
 
 #include "dropout.h"
+#include "fast_math.h"
 #include "linear.h"
 #include "model_config.h"
 #include "numeric_types.h"
@@ -129,16 +130,16 @@ public:
         cache.context = Tensor<T>({seq_len, d_model_}, T(0));
 
         // Scaling factor 1 / sqrt(d_head) computed strictly in T.
-        using std::sqrt;
-        const T inv_sqrt_d_head = T(1) / sqrt(T(d_head_));
+        const T inv_sqrt_d_head = T(1) / fast_math::sqrt(T(d_head_));
+        std::vector<T> row_scores(seq_len);
+        std::vector<T> probs(seq_len);
+        std::vector<T> exp_scratch(seq_len);
 
         for (std::size_t h = 0; h < n_heads_; ++h) {
             const std::size_t col_offset = h * d_head_;
             const std::size_t head_stride = h * seq_len * seq_len;
 
             for (std::size_t i = 0; i < seq_len; ++i) {
-                std::vector<T> row_scores(i + 1);
-
                 for (std::size_t j = 0; j <= i; ++j) {
                     const T dot = sum_of_products<T, UseQuire>(
                         cache.q.data().data() + i * d_model_ + col_offset, 1,
@@ -151,7 +152,9 @@ public:
                     cache.scaled_scores[head_stride + i * seq_len + j] = scaled;
                 }
 
-                const std::vector<T> probs = softmax(row_scores);
+                softmax_into(
+                    row_scores.data(), i + 1, probs.data(), exp_scratch.data()
+                );
 
                 for (std::size_t j = 0; j <= i; ++j) {
                     cache.attention_probs[head_stride + i * seq_len + j] = probs[j];
@@ -228,8 +231,8 @@ public:
         Tensor<T> d_k({seq_len, d_model_}, T(0));
         Tensor<T> d_v({seq_len, d_model_}, T(0));
 
-        using std::sqrt;
-        const T inv_sqrt_d_head = T(1) / sqrt(T(d_head_));
+        const T inv_sqrt_d_head = T(1) / fast_math::sqrt(T(d_head_));
+        std::vector<T> d_probs(seq_len, T(0));
 
         if constexpr (!UseQuire) {
             for (std::size_t h = 0; h < n_heads_; ++h) {
@@ -237,7 +240,6 @@ public:
                 const std::size_t head_stride = h * seq_len * seq_len;
 
                 for (std::size_t i = 0; i < seq_len; ++i) {
-                    std::vector<T> d_probs(i + 1, T(0));
                     T dot_p_dp = T(0);
 
                     for (std::size_t j = 0; j <= i; ++j) {
@@ -311,7 +313,6 @@ public:
                 }
 
                 for (std::size_t i = 0; i < seq_len; ++i) {
-                    std::vector<T> d_probs(i + 1, T(0));
                     for (std::size_t j = 0; j <= i; ++j) {
                         T dp = sum_of_products<T, true>(
                             d_context.data().data() +

@@ -555,7 +555,25 @@ posit16_quire_smoke_test/fast:
 .PHONY : posit16_quire_smoke_test/fast
 
 #=============================================================================
+# Target rules for targets named optimization_equivalence_test
+
+# Build rule for target.
+optimization_equivalence_test: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 optimization_equivalence_test
+.PHONY : optimization_equivalence_test
+
+# fast build rule for target.
+optimization_equivalence_test/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\optimization_equivalence_test.dir\build.make CMakeFiles/optimization_equivalence_test.dir/build
+.PHONY : optimization_equivalence_test/fast
+
+#=============================================================================
 # Convenience rules to build test dependencies.
+
+# Build the dependencies of a test.
+test_prep/optimization_equivalence: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 test_prep/optimization_equivalence
+.PHONY : test_prep/optimization_equivalence
 
 # Build the dependencies of a test.
 test_prep/posit16_linear_tiling: cmake_check_build_system
@@ -624,6 +642,30 @@ src/main.s: src/main.cpp.s
 src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\trans_posit.dir\build.make CMakeFiles/trans_posit.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
+
+tests/optimization_equivalence_test.obj: tests/optimization_equivalence_test.cpp.obj
+.PHONY : tests/optimization_equivalence_test.obj
+
+# target to build an object file
+tests/optimization_equivalence_test.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\optimization_equivalence_test.dir\build.make CMakeFiles/optimization_equivalence_test.dir/tests/optimization_equivalence_test.cpp.obj
+.PHONY : tests/optimization_equivalence_test.cpp.obj
+
+tests/optimization_equivalence_test.i: tests/optimization_equivalence_test.cpp.i
+.PHONY : tests/optimization_equivalence_test.i
+
+# target to preprocess a source file
+tests/optimization_equivalence_test.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\optimization_equivalence_test.dir\build.make CMakeFiles/optimization_equivalence_test.dir/tests/optimization_equivalence_test.cpp.i
+.PHONY : tests/optimization_equivalence_test.cpp.i
+
+tests/optimization_equivalence_test.s: tests/optimization_equivalence_test.cpp.s
+.PHONY : tests/optimization_equivalence_test.s
+
+# target to generate assembly for a file
+tests/optimization_equivalence_test.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\optimization_equivalence_test.dir\build.make CMakeFiles/optimization_equivalence_test.dir/tests/optimization_equivalence_test.cpp.s
+.PHONY : tests/optimization_equivalence_test.cpp.s
 
 tests/posit16_linear_tiling_test.obj: tests/posit16_linear_tiling_test.cpp.obj
 .PHONY : tests/posit16_linear_tiling_test.obj
@@ -758,6 +800,7 @@ help:
 	@echo ... NightlySubmit
 	@echo ... NightlyTest
 	@echo ... NightlyUpdate
+	@echo ... optimization_equivalence_test
 	@echo ... posit16_linear_tiling_test
 	@echo ... posit16_quire_smoke_test
 	@echo ... tensor_cpu_benchmark
@@ -769,6 +812,9 @@ help:
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s
+	@echo ... tests/optimization_equivalence_test.obj
+	@echo ... tests/optimization_equivalence_test.i
+	@echo ... tests/optimization_equivalence_test.s
 	@echo ... tests/posit16_linear_tiling_test.obj
 	@echo ... tests/posit16_linear_tiling_test.i
 	@echo ... tests/posit16_linear_tiling_test.s

@@ -31,6 +31,7 @@ D:/trans_posit/build-release/CMakeFiles/tensor_test.dir
 D:/trans_posit/build-release/CMakeFiles/tensor_cpu_benchmark.dir
 D:/trans_posit/build-release/CMakeFiles/posit16_linear_tiling_test.dir
 D:/trans_posit/build-release/CMakeFiles/posit16_quire_smoke_test.dir
+D:/trans_posit/build-release/CMakeFiles/optimization_equivalence_test.dir
 D:/trans_posit/build-release/CMakeFiles/test.dir
 D:/trans_posit/build-release/CMakeFiles/edit_cache.dir
 D:/trans_posit/build-release/CMakeFiles/rebuild_cache.dir

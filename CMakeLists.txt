@@ -2,6 +2,10 @@ cmake_minimum_required(VERSION 3.16)
 
 project(trans_posit LANGUAGES CXX)
 
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+
 include(CTest)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -95,4 +99,18 @@ if(BUILD_TESTING)
         target_link_libraries(posit16_quire_smoke_test PRIVATE OpenMP::OpenMP_CXX)
     endif()
     add_test(NAME posit16_quire_smoke COMMAND posit16_quire_smoke_test)
+
+    add_executable(optimization_equivalence_test
+        tests/optimization_equivalence_test.cpp
+    )
+    target_include_directories(optimization_equivalence_test PRIVATE
+        ${PROJECT_SOURCE_DIR}/include
+        ${PROJECT_SOURCE_DIR}/config
+        ${PROJECT_SOURCE_DIR}/third_party/universal/include
+        ${PROJECT_SOURCE_DIR}/third_party/universal/include/sw
+    )
+    if(OpenMP_CXX_FOUND)
+        target_link_libraries(optimization_equivalence_test PRIVATE OpenMP::OpenMP_CXX)
+    endif()
+    add_test(NAME optimization_equivalence COMMAND optimization_equivalence_test)
 endif()

@@ -472,6 +472,7 @@ CMakeFiles/trans_posit.dir/src/main.cpp.obj: D:/trans_posit/src/main.cpp \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/mm_malloc.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/mmintrin.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/mwaitintrin.h \
+  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/omp.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/pmmintrin.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/stddef.h \
   C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/stdint.h \
@@ -750,6 +751,8 @@ D:/trans_posit/third_party/universal/include/sw/universal/utility/architecture.h
 D:/trans_posit/third_party/universal/include/sw/universal/traits/quire_traits.hpp:
 
 D:/trans_posit/third_party/universal/include/sw/universal/traits/posit_traits.hpp:
+
+D:/trans_posit/third_party/universal/include/sw/universal/traits/number_traits.hpp:
 
 C:/msys64/ucrt64/include/c++/16.2.0/ext/concurrence.h:
 
@@ -1459,6 +1462,8 @@ C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/mmintrin.h:
 
 C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/mwaitintrin.h:
 
+C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/omp.h:
+
 C:/msys64/ucrt64/include/process.h:
 
 C:/msys64/ucrt64/include/c++/16.2.0/bits/align.h:
@@ -1752,8 +1757,6 @@ C:/msys64/ucrt64/include/_mingw_process.h:
 D:/trans_posit/third_party/universal/include/sw/universal/number/efloat/math/exponent.hpp:
 
 D:/trans_posit/third_party/universal/include/sw/universal/number/efloat/math/fractional.hpp:
-
-D:/trans_posit/third_party/universal/include/sw/universal/traits/number_traits.hpp:
 
 C:/msys64/ucrt64/include/c++/16.2.0/bits/uses_allocator_args.h:
 
